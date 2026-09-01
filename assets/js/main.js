@@ -28,7 +28,6 @@ function initThemeEngine() {
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       applyTheme(newTheme);
-      showToast(`Switched to ${newTheme === 'dark' ? 'Dark' : 'Light'} Mode`, 'info');
     });
   });
 
@@ -80,11 +79,9 @@ function initRtlEngine() {
       if (isRtl) {
         document.documentElement.removeAttribute('dir');
         localStorage.setItem('aura_rtl', 'false');
-        showToast('Direction: Left-to-Right (LTR)', 'info');
       } else {
         document.documentElement.setAttribute('dir', 'rtl');
         localStorage.setItem('aura_rtl', 'true');
-        showToast('Direction: Right-to-Left (RTL)', 'info');
       }
     });
   });

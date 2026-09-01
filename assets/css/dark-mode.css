@@ -86,6 +86,20 @@
   color: #F8FAFC;
 }
 
+[data-theme="dark"] .drawer-patient-profile {
+  background-color: #0E2235;
+}
+
+[data-theme="dark"] .drawer-dash-nav-item {
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .drawer-dash-nav-item:hover,
+[data-theme="dark"] .drawer-dash-nav-item.active {
+  background-color: #1E3F5F;
+  color: #20C9C0;
+}
+
 /* Buttons in Dark Mode */
 [data-theme="dark"] .btn-primary {
   background-color: #20C9C0;
@@ -130,6 +144,10 @@
   color: #F8FAFC;
 }
 
+[data-theme="dark"] .form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2394A3B8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
 [data-theme="dark"] .form-control:focus,
 [data-theme="dark"] .form-select:focus {
   border-color: #20C9C0;
@@ -139,6 +157,20 @@
 [data-theme="dark"] .form-control::placeholder {
   color: #94A3B8;
   opacity: 1;
+}
+
+[data-theme="dark"] input[type="date"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.85 !important;
 }
 
 [data-theme="dark"] .form-select option {

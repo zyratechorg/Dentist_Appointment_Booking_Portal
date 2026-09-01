@@ -20,21 +20,36 @@ function initDashboard() {
  * Tab Navigation Router inside Patient Dashboard
  */
 function setupTabRouting() {
-  const navItems = document.querySelectorAll('.dash-nav-item[data-tab]');
+  const allNavItems = document.querySelectorAll('.dash-nav-item[data-tab], .drawer-dash-nav-item[data-tab]');
   const tabPanes = document.querySelectorAll('.dash-tab-pane');
 
-  navItems.forEach(item => {
+  allNavItems.forEach(item => {
     item.addEventListener('click', (e) => {
       e.preventDefault();
       const tabId = item.getAttribute('data-tab');
 
-      navItems.forEach(n => n.classList.remove('active'));
-      tabPanes.forEach(p => p.style.display = 'none');
+      // Synchronize active states across sidebar and drawer items
+      allNavItems.forEach(n => {
+        if (n.getAttribute('data-tab') === tabId) {
+          n.classList.add('active');
+        } else {
+          n.classList.remove('active');
+        }
+      });
 
-      item.classList.add('active');
+      tabPanes.forEach(p => p.style.display = 'none');
       const activePane = document.getElementById(`tab-${tabId}`);
       if (activePane) {
         activePane.style.display = 'block';
+      }
+
+      // Automatically close drawer when tab selected on mobile
+      const drawer = document.querySelector('.mobile-drawer');
+      const drawerOverlay = document.querySelector('.mobile-drawer-overlay');
+      if (drawer && drawer.classList.contains('active')) {
+        drawer.classList.remove('active');
+        if (drawerOverlay) drawerOverlay.classList.remove('active');
+        document.body.style.overflow = '';
       }
 
       // Re-render relevant components
@@ -65,11 +80,16 @@ function renderDashboardOverview() {
   const appointments = getStoredAppointments();
   const upcomingAppts = appointments.filter(a => a.status === 'Confirmed');
   
-  // Update sidebar badge
+  // Update sidebar & drawer badges
   const badgeEl = document.getElementById('dashApptCount');
+  const badgeDrawerEl = document.getElementById('dashApptCountDrawer');
   if (badgeEl) {
     badgeEl.textContent = upcomingAppts.length;
     badgeEl.style.display = upcomingAppts.length > 0 ? 'inline-block' : 'none';
+  }
+  if (badgeDrawerEl) {
+    badgeDrawerEl.textContent = upcomingAppts.length;
+    badgeDrawerEl.style.display = upcomingAppts.length > 0 ? 'inline-block' : 'none';
   }
 
   const upcomingCardContainer = document.getElementById('overviewUpcomingCard');

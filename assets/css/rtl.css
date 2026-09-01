@@ -101,3 +101,11 @@
   border-left: none;
   border-right: 4px solid var(--color-accent);
 }
+
+/* Form Select RTL */
+[dir="rtl"] .form-select {
+  background-position: left 1.15rem center;
+  padding-right: 1rem;
+  padding-left: 2.75rem;
+}
+

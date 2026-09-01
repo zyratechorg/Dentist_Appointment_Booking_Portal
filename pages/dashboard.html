@@ -14,7 +14,7 @@
 
   <!-- Site Header -->
   <header class="site-header">
-    <nav class="navbar" aria-label="Main Navigation">
+    <nav class="navbar navbar-fluid" aria-label="Main Navigation">
       <a href="../index.html" class="brand-logo">
         <div class="brand-icon"><i class="bi bi-shield-plus"></i></div>
         <span>Aura<span class="text-accent">Dental</span></span>
@@ -39,21 +39,31 @@
       </a>
       <button class="drawer-close-btn"><i class="bi bi-x-lg"></i></button>
     </div>
-    <div class="drawer-links">
-      <a href="../index.html" class="drawer-link">Home</a>
-      <a href="services.html" class="drawer-link">Services</a>
-      <a href="dentists.html" class="drawer-link">Dentists</a>
-      <a href="about.html" class="drawer-link">About Us</a>
-      <a href="booking.html" class="drawer-link">Book Now</a>
-      <a href="dashboard.html" class="drawer-link active">Patient Dashboard</a>
-      <a href="contact.html" class="drawer-link">Contact</a>
+
+    <!-- Patient Profile Snippet inside Drawer -->
+    <div class="patient-profile-snippet drawer-patient-profile">
+      <div class="patient-avatar-lg" style="width: 44px; height: 44px; font-size: 1rem;">SJ</div>
+      <div class="patient-meta-text">
+        <h4 style="margin: 0; font-size: 0.9rem;">Sarah Jenkins</h4>
+        <span style="font-size: 0.75rem; color: var(--color-text-muted);">Patient ID: #AUR-88210</span>
+      </div>
     </div>
+
+    <div class="drawer-links">
+      <div class="drawer-section-title">Dashboard Menu</div>
+      <button class="drawer-dash-nav-item active" data-tab="overview"><i class="bi bi-grid-1x2"></i> Overview</button>
+      <button class="drawer-dash-nav-item" data-tab="appointments"><i class="bi bi-calendar-event"></i> Appointments <span class="dash-nav-badge" id="dashApptCountDrawer">1</span></button>
+      <button class="drawer-dash-nav-item" data-tab="history"><i class="bi bi-clock-history"></i> Treatment History</button>
+      <button class="drawer-dash-nav-item" data-tab="reminders"><i class="bi bi-bell"></i> Reminders <span class="dash-nav-badge" style="background-color: var(--color-primary); color: #fff;">2</span></button>
+      <button class="drawer-dash-nav-item" data-tab="profile"><i class="bi bi-person-circle"></i> My Profile</button>
+      <button class="drawer-dash-nav-item" data-tab="settings"><i class="bi bi-sliders"></i> Settings</button>
+    </div>
+
     <div class="drawer-actions">
-      <a href="login.html" class="btn btn-secondary btn-full"><i class="bi bi-box-arrow-right"></i> Logout</a>
+      <a href="login.html" class="btn btn-secondary btn-full" onclick="showToast('Logged out of Patient Portal', 'info');"><i class="bi bi-box-arrow-right"></i> Logout</a>
       <div class="drawer-preference-row">
         <button class="rtl-toggle-btn" aria-label="Toggle RTL Direction"><i class="bi bi-translate"></i></button>
         <button class="theme-toggle-btn" aria-label="Toggle Theme"><i class="bi bi-moon-stars"></i></button>
-        <a href="dashboard.html" class="dashboard-btn" aria-label="Patient Dashboard" title="Patient Dashboard"><i class="bi bi-person"></i></a>
       </div>
     </div>
   </aside>
@@ -390,7 +400,7 @@
               </div>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+            <div style="display: flex; justify-content: center; margin-top: 1.5rem;">
               <button type="submit" class="btn btn-primary">
                 <i class="bi bi-save"></i> Save Profile Changes
               </button>
@@ -443,7 +453,7 @@
               </div>
             </div>
 
-            <div style="display: flex; justify-content: flex-end;">
+            <div style="display: flex; justify-content: center;">
               <button type="submit" class="btn btn-primary">
                 <i class="bi bi-check2"></i> Save Preferences
               </button>
